@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TarefaFácil - Java OOP Tutorial (Estilo W3Schools)</title>
+  <style>
+    /* =========================================================
+       RESET & TEMA W3SCHOOLS
+       ========================================================= */
+    :root {
+      --w3-green: #04AA6D;
+      --w3-green-hover: #059862;
+      --w3-dark: #282A35;
+      --w3-light-gray: #f1f1f1;
+      --w3-code-bg: #E7E9EB;
+      --w3-card-border: #dcdcdc;
+      --w3-text-color: #000000;
+      --sidebar-width: 250px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #111;
+      background-color: #fff;
+    }
+
+    /* BARRA SUPERIOR PRINCIPAL */
+    .w3-top-nav {
+      background-color: #ffffff;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .w3-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--w3-green);
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    .w3-logo span {
+      background-color: var(--w3-green);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .w3-badges {
+      display: flex;
+      gap: 10px;
+    }
+
+    .badge-btn {
+      background-color: var(--w3-green);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    /* BARRA DE MENU DE TECNOLOGIAS */
+    .w3-tech-bar {
+      background-color: var(--w3-dark);
+      overflow-x: auto;
+      white-space: nowrap;
+      display: flex;
+      position: sticky;
+      top: 60px;
+      z-index: 999;
+    }
+
+    .w3-tech-bar a {
+      color: white;
+      padding: 10px 16px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .w3-tech-bar a:hover {
+      background-color: #000;
+    }
+
+    .w3-tech-bar a.active {
+      background-color: var(--w3-green);
+    }
+
+    /* ESTRUTURA PRINCIPAL */
+    .main-wrapper {
+      display: flex;
+      min-height: calc(100vh - 100px);
+    }
+
+    /* SIDEBAR LATERAL ESQUERDA */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--w3-light-gray);
+      border-right: 1px solid #ddd;
+      overflow-y: auto;
+      height: calc(100vh - 100px);
+      position: sticky;
+      top: 100px;
+      flex-shrink: 0;
+    }
+
+    .sidebar h4 {
+      padding: 16px 14px 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 8px 16px;
+      color: #222;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background-color 0.2s;
+    }
+
+    .sidebar a:hover {
+      background-color: #ccc;
+    }
+
+    .sidebar a.active {
+      background-color: var(--w3-green);
+      color: white;
+      font-weight: bold;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .content-area {
+      flex: 1;
+      padding: 30px 40px;
+      max-width: 950px;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 500;
+      margin-bottom: 12px;
+      color: #000;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 500;
+      margin: 35px 0 15px;
+      color: #111;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 20px;
+      margin: 25px 0 10px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      font-size: 16px;
+      color: #222;
+    }
+
+    /* BOX ESTILO W3SCHOOLS */
+    .w3-box {
+      background-color: var(--w3-code-bg);
+      padding: 16px 20px;
+      border-left: 4px solid var(--w3-green);
+      margin: 20px 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .w3-box.script-box {
+      background-color: #FFF4A3;
+      border-left-color: #FFC107;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* BLOCOS DE CÓDIGO */
+    .code-container {
+      background-color: var(--w3-code-bg);
+      border-radius: 5px;
+      padding: 16px;
+      margin: 20px 0;
+    }
+
+    .code-container h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    pre {
+      background-color: #fff;
+      padding: 14px;
+      border-left: 4px solid var(--w3-green);
+      font-family: Consolas, "Courier New", Courier, monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      line-height: 1.5;
+      color: #111;
+    }
+
+    .btn-try {
+      background-color: var(--w3-green);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 12px;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.2s;
+    }
+
+    .btn-try:hover {
+      background-color: var(--w3-green-hover);
+    }
+
+    /* CONSOLE DE EXECUÇÃO INTERATIVO */
+    .console-modal {
+      display: none;
+      background-color: #1e1e1e;
+      color: #4AF626;
+      font-family: Consolas, monospace;
+      padding: 18px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-size: 13px;
+      white-space: pre-wrap;
+      border: 1px solid #333;
+    }
+
+    .console-header {
+      color: #aaa;
+      border-bottom: 1px solid #444;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    /* DIAGRAMAS ESTILO TABELA/BOX */
+    .diagram-panel {
+      background-color: #fcfcfc;
+      border: 1px solid #e2e2e2;
+      padding: 20px;
+      border-radius: 6px;
+      margin: 20px 0;
+      font-family: Consolas, monospace;
+      white-space: pre;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #2b3a42;
+    }
+
+    /* BOTÕES PREV / NEXT */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin: 40px 0 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .nav-buttons a {
+      background-color: var(--w3-green);
+      color: white;
+      padding: 9px 18px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* =========================================================
+       RODAPÉ (FOOTER) ESTILO W3SCHOOLS
+       ========================================================= */
+    .site-footer {
+      background-color: var(--w3-dark);
+      color: #fff;
+      padding: 45px 30px 25px;
+      border-top: 1px solid #3e4150;
+      font-size: 14px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #3e4150;
+    }
+
+    .footer-col h5 {
+      color: var(--w3-green);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col p {
+      color: #bbb;
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+
+    .footer-col strong {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 20px auto 0;
+      text-align: center;
+      color: #888;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .footer-bottom p {
+      color: #888;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR DE LOGO E LINKS -->
+  <header class="w3-top-nav">
+    <a href="#" class="w3-logo">
+      IF5chools <span>JAVA OOP</span>
+    </a>
+    <div class="w3-badges">
+      <span style="font-size: 13px; align-self: center; color: #666;">Projeto: TarefaFácil</span>
+      <a href="#como-executar" class="badge-btn">Como Executar</a>
+    </div>
+  </header>
+
+  <!-- SEGUNDA BARRA DE NAVEGAÇÃO HORIZONTAL (MENU DE TECNOLOGIAS W3SCHOOLS) -->
+  <nav class="w3-tech-bar">
+    <a href="#intro">INTRODUÇÃO</a>
+    <a href="#diagramas">UML & MEMORIAL</a>
+    <a href="#abstracao" class="active">ABSTRAÇÃO</a>
+    <a href="#encapsulamento">ENCAPSULAMENTO</a>
+    <a href="#heranca">HERANÇA</a>
+    <a href="#polimorfismo">POLIMORFISMO</a>
+    <a href="#como-executar">EXECUÇÃO</a>
+  </nav>
+
+  <!-- CORPO PRINCIPAL COM SIDEBAR + ÁREA DE CONTEÚDO -->
+  <div class="main-wrapper">
+
+    <!-- SIDEBAR ESTILO W3SCHOOLS -->
+    <aside class="sidebar">
+      <h4>TarefaFácil Tutorial</h4>
+      <a href="#intro" class="nav-link">Visão Geral & Memorial</a>
+      <a href="#diagramas" class="nav-link">Modelagem UML</a>
+
+      <h4>Os 4 Pilares da POO</h4>
+      <a href="#abstracao" class="nav-link">1. Abstração (Tarefa)</a>
+      <a href="#encapsulamento" class="nav-link">2. Encapsulamento (Regras)</a>
+      <a href="#heranca" class="nav-link">3. Herança (TarefaPessoal)</a>
+      <a href="#polimorfismo" class="nav-link">4. Polimorfismo (Trabalho)</a>
+
+      <h4>Estruturas de Apoio</h4>
+      <a href="#projeto-usuario" class="nav-link">Projeto, Usuário & Lembrete</a>
+      <a href="#enums" class="nav-link">Enums (Status/Prioridade)</a>
+
+      <h4>Prática e Demonstração</h4>
+      <a href="#como-executar" class="nav-link">Como Compilar & Executar</a>
+      <a href="#main-demo" class="nav-link">Main.java Interativo</a>
+    </aside>
+
+    <!-- ÁREA DE ARTIGO E CONTEÚDO EDUCACIONAL -->
+    <main class="content-area">
+
+      <!-- SEÇÃO 1: INTRODUÇÃO -->
+      <section id="intro">
+        <h1>Java OOP - Projeto TarefaFácil</h1>
+        <p>A <strong>Programação Orientada a Objetos (POO)</strong> organiza o software em torno de objetos do mundo real em vez de procedimentos soltos e variáveis isoladas.</p>
+
+        <div class="w3-box script-box">
+          O TarefaFácil é um gerenciador de tarefas do dia a dia onde o usuário cria projetos e, dentro deles, tarefas pessoais ou de trabalho, com prazo e prioridade. O sistema foi desenvolvido em Java para demonstrar na prática a modelagem UML e como os quatro pilares da orientação a objetos aparecem e funcionam no código.
+        </div>
+
+        <div class="w3-box">
+          <h3>Conceitos Fundamentais de POO:</h3>
+          <ul>
+            <li><strong>Classe:</strong> O modelo/molde que define atributos e ações (ex: <code>Tarefa</code>).</li>
+            <li><strong>Objeto:</strong> A instância concreta na memória (ex: <em>"Enviar relatório"</em>).</li>
+            <li><strong>Atributos:</strong> As características e dados guardados pelo objeto (ex: <code>titulo</code>, <code>prazo</code>).</li>
+            <li><strong>Métodos:</strong> As ações e comportamentos que o objeto sabe executar (ex: <code>iniciar()</code>, <code>concluir()</code>).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: UML E DIAGRAMAS -->
+      <section id="diagramas">
+        <h2>Diagramas UML e Memorial Acadêmico</h2>
+        <p>A <strong>UML (Unified Modeling Language)</strong> documenta estruturalmente e comportamentalmente o sistema antes da implementação:</p>
+
+        <h3>1. Diagrama de Classes (Estrutura Estática)</h3>
+        <p>O <code>Usuario</code> possui <code>Projetos</code>, o <code>Projeto</code> reúne várias <code>Tarefas</code> e a <code>Tarefa</code> pode ter <code>Lembretes</code>. A classe <code>Tarefa</code> é abstrata e possui duas especializações diretas: <code>TarefaPessoal</code> e <code>TarefaTrabalho</code>.</p>
+        <div class="diagram-panel">
+ [ Usuario ] 1 ────── * [ Projeto ]
+                           │ 1
+                           │
+                           │ *
+                  [ Tarefa (Abstract) ] 1 ────── * [ Lembrete ]
+                           ▲
+             ┌─────────────┴─────────────┐
+             │                           │
+   [ TarefaPessoal ]           [ TarefaTrabalho ]
+        </div>
+
+        <h3>2. Diagrama de Estados (Ciclo de Vida da Tarefa)</h3>
+        <div class="w3-box script-box">
+          A tarefa nasce como <strong>Pendente</strong>, transita para <strong>Em andamento</strong> quando iniciada e termina como <strong>Concluída</strong> ou <strong>Cancelada</strong>. Se o prazo limite for atingido sem que ela seja finalizada, ela passa para o estado <strong>Atrasada</strong>, mas ainda permanece apta a ser concluída.
+        </div>
+        <div class="diagram-panel">
+   [Pendente] ────(iniciar())────> [Em Andamento] ────(concluir())────> [Concluída]
+       │                                 │
+       │ (prazo vence)                   │ (prazo vence)
+       ▼                                 ▼
+   [Atrasada] <──────────────────────────┘ ────────(concluir())────> [Concluída]
+       │
+ (cancelar()) ───> [Cancelada]
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: PILAR 1 - ABSTRAÇÃO -->
+      <section id="abstracao">
+        <h2>Pilar 1: Abstração no Código</h2>
+
+        <div class="w3-box script-box">
+          Abstração é focar no que o objeto precisa ter e fazer, ocultando os detalhes operacionais. No dia a dia não existe uma tarefa genérica, mas sim tarefas específicas como pessoal ou de trabalho. Por isso, a classe <code>Tarefa</code> é declarada como <code>abstract</code>: ela define o contrato obrigatório (como ter um tipo e calcular urgência), mas não define a fórmula final. Quem decide o comportamento concreto são as classes filhas, impedindo a criação direta de instâncias com <code>new Tarefa()</code>.
+        </div>
+
+        <div class="code-container">
+          <h4>Exemplo de Abstração: Tarefa.java</h4>
+          <pre><code class="language-java">// public abstract: não pode ser instanciada diretamente com 'new'
+public abstract class Tarefa {
+    private String titulo;
+    private LocalDate prazo;
+    private Status status;
+
+    // Métodos abstratos: obrigam as classes filhas a definir o comportamento
+    public abstract String getTipo();
+    public abstract int calcularUrgencia(LocalDate hoje);
+}</code></pre>
+          <button class="btn-try" onclick="runSimulatedSnippet('abstracao')">Simular Compilação</button>
+          <div id="out-abstracao" class="console-modal"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: PILAR 2 - ENCAPSULAMENTO -->
+      <section id="encapsulamento">
+        <h2>Pilar 2: Encapsulamento e Validações</h2>
+
+        <div class="w3-box script-box">
+          O encapsulamento protege os dados mantendo todos os atributos com visibilidade <code>private</code>, impedindo acesso e alterações diretas de fora da classe. O método <code>setTitulo</code> valida e recusa títulos vazios com exceção. Além disso, não existe um <code>setStatus</code> genérico: as mudanças de estado só ocorrem pelos métodos <code>iniciar()</code>, <code>concluir()</code>, <code>cancelar()</code> e <code>verificarAtraso()</code>, garantindo conformidade total com as transições do diagrama de estados.
+        </div>
+
+        <div class="code-container">
+          <h4>Proteção de Dados e Transições de Estado</h4>
+          <pre><code class="language-java">public abstract class Tarefa {
+    private String titulo;
+    private Status status;
+
+    // Setter com validação rígida
+    public void setTitulo(String titulo) {
+        if (titulo == null || titulo.isBlank()) {
+            throw new IllegalArgumentException("O título da tarefa não pode ficar vazio.");
+        }
+        this.titulo = titulo;
+    }
+
+    // Regras de negócio em vez de setStatus()
+    public void iniciar() {
+        if (status != Status.PENDENTE) {
+            throw new IllegalStateException("Só é possível iniciar uma tarefa pendente.");
+        }
+        status = Status.EM_ANDAMENTO;
+    }
+}</code></pre>
+          <button class="btn-try" onclick="runSimulatedSnippet('encapsulamento')">Simular Erro de Validação</button>
+          <div id="out-encapsulamento" class="console-modal"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 5: PILAR 3 - HERANÇA -->
+      <section id="heranca">
+        <h2>Pilar 3: Herança na Prática</h2>
+
+        <div class="w3-box script-box">
+          A herança permite que uma subclasse estenda a estrutura de uma superclasse por meio da cláusula <code>extends</code>. A classe <code>TarefaPessoal</code> "é uma" <code>Tarefa</code>, o que significa que ela já nasce com atributos como título, prazo, prioridade e status, além dos métodos operacionais como <code>iniciar()</code> e <code>concluir()</code>, sem necessidade de duplicar código. A chamada <code>super(...)</code> no construtor delega o preenchimento inicial para a classe base.
+        </div>
+
+        <div class="code-container">
+          <h4>Herança: TarefaPessoal.java</h4>
+          <pre><code class="language-java">public class TarefaPessoal extends Tarefa {
+
+    public TarefaPessoal(String titulo, LocalDate prazo, Prioridade prioridade) {
+        // super(...) repassa os dados para o construtor da classe mãe Tarefa
+        super(titulo, prazo, prioridade);
+    }
+
+    @Override
+    public String getTipo() {
+        return "Pessoal";
+    }
+
+    @Override
+    public int calcularUrgencia(LocalDate hoje) {
+        return getPrioridade().getPontos() + bonusPorPrazo(hoje);
+    }
+}</code></pre>
+          <button class="btn-try" onclick="runSimulatedSnippet('heranca')">Testar Subclasse</button>
+          <div id="out-heranca" class="console-modal"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 6: PILAR 4 - POLIMORFISMO -->
+      <section id="polimorfismo">
+        <h2>Pilar 4: Polimorfismo</h2>
+
+        <div class="w3-box script-box">
+          O polimorfismo ocorre quando o mesmo método possui implementações e comportamentos distintos em subclasses diferentes. O método <code>calcularUrgencia()</code> tem a mesma assinatura tanto em <code>TarefaPessoal</code> quanto em <code>TarefaTrabalho</code>, mas nesta última a prioridade tem peso dobrado e ganha pontuação extra se houver um cliente atribuído. Da mesma forma, <code>exibirResumo()</code> reaproveita a saída da classe mãe através de <code>super.exibirResumo(hoje)</code> e adiciona dinamicamente a identificação do cliente.
+        </div>
+
+        <div class="code-container">
+          <h4>Polimorfismo: TarefaTrabalho.java</h4>
+          <pre><code class="language-java">public class TarefaTrabalho extends Tarefa {
+    private String cliente;
+
+    @Override
+    public int calcularUrgencia(LocalDate hoje) {
+        int pontos = getPrioridade().getPontos() * 2 + bonusPorPrazo(hoje);
+        if (cliente != null && !cliente.isBlank()) {
+            pontos += 2; // Tarefas corporativas possuem peso maior
+        }
+        return pontos;
+    }
+
+    @Override
+    public String exibirResumo(LocalDate hoje) {
+        String resumo = super.exibirResumo(hoje);
+        if (cliente != null && !cliente.isBlank()) {
+            resumo += " | cliente " + cliente;
+        }
+        return resumo;
+    }
+}</code></pre>
+          <button class="btn-try" onclick="runSimulatedSnippet('polimorfismo')">Simular Polimorfismo</button>
+          <div id="out-polimorfismo" class="console-modal"></div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 7: COMO EXECUTAR -->
+      <section id="como-executar">
+        <h2>Como Executar o Projeto</h2>
+        <p>Siga os passos abaixo para rodar o projeto localmente em seu computador:</p>
+
+        <div class="w3-box">
+          <h3>Opção A: No Visual Studio Code (Recomendado)</h3>
+          <ol style="margin-left: 20px;">
+            <li>Abra o VS Code e carregue a pasta contendo os 9 arquivos <code>.java</code>.</li>
+            <li>Certifique-se de ter instalado o <strong>Extension Pack for Java</strong> da Microsoft.</li>
+            <li>Abra o arquivo <code>Main.java</code>.</li>
+            <li>Clique na opção <strong>Run</strong> exibida logo acima de <code>public static void main(String[] args)</code>.</li>
+          </ol>
+        </div>
+
+        <div class="w3-box">
+          <h3>Opção B: Via Terminal / Prompt de Comando</h3>
+          <p>Com o Java Development Kit (JDK 17+) instalado e configurado no PATH:</p>
+          <pre><code># 1. Compilar todos os arquivos do diretório:
+javac *.java
+
+# 2. Executar a classe principal:
+java Main</code></pre>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 8: DEMO DO MAIN.JAVA -->
+      <section id="main-demo">
+        <h2>Execução Completa: Main.java</h2>
+        <p>Execute abaixo a demonstração de console simulando o método <code>main</code> do projeto entregue:</p>
+
+        <div class="code-container">
+          <h4>Main.java (Demonstração dos 4 Pilares)</h4>
+          <pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        Usuario usuario = new Usuario("Ana", "ana@email.com", "1234");
+        Projeto projeto = usuario.criarProjeto("Semana de trabalho", "Tarefas da semana");
+        // Adiciona tarefas, valida regras e imprime resumos polimórficos...
+    }
+}</code></pre>
+          <button class="btn-try" onclick="runSimulatedSnippet('main')">▶ Run Main.java (Executar Console)</button>
+          <div id="out-main" class="console-modal"></div>
+        </div>
+      </section>
+
+      <!-- NAVEGAÇÃO FINAL -->
+      <div class="nav-buttons">
+        <a href="#intro">❮ Início</a>
+        <a href="#como-executar">Como Executar ❯</a>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- =========================================================
+       RODAPÉ (FOOTER) ESTILO W3SCHOOLS
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h5>Sobre o Projeto</h5>
+        <p><strong>TarefaFácil:</strong> Sistema prático de gerenciamento de tarefas desenvolvido para demonstrar a modelagem e aplicação dos 4 pilares da Orientação a Objetos em Java.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contexto Acadêmico</h5>
+        <p><strong>Disciplina:</strong> RCC1378 - Programação Orientada a Objetos I</p>
+        <p><strong>Turma:</strong> Turma 01 - 2026.2</p>
+        <p><strong>Estudante:</strong> Caique De Jesus Cardim</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Finalidade Educacional</h5>
+        <p>Página criada e estruturada com inspiração direta no design e metodologia do <strong>W3Schools</strong>.</p>
+        <p>Desenvolvida exclusivamente com finalidade <strong>educacional e acadêmica</strong> para suporte à apresentação técnica.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>IF5chools • TarefaFácil — Material de Apoio Acadêmico • Uso exclusivamente educacional</p>
+      <p>Todos os códigos, diagramas e conteúdos pertencem ao projeto entregue na disciplina.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERATIVIDADE E SIMULAÇÃO DE CONSOLE
+       ========================================================= -->
+  <script>
+    // Gerenciamento de links ativos no sidebar ao rolar a página
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.sidebar .nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Simulação do Console Java
+    function runSimulatedSnippet(tipo) {
+      const container = document.getElementById('out-' + tipo);
+      container.style.display = 'block';
+
+      if (tipo === 'abstracao') {
+        container.innerHTML = 
+`<div class="console-header">[Terminal Java Compiler - javac]</div>
+Tarefa tarefa = new Tarefa("Genérica", prazo, Prioridade.ALTA);
+^
+Erro de compilação: Tarefa is abstract; cannot be instantiated.
+-> A abstração impede a criação direta de objetos sem tipo concreto definido.`;
+      } 
+      else if (tipo === 'encapsulamento') {
+        container.innerHTML = 
+`<div class="console-header">[Terminal Execution - java TarefaTest]</div>
+Executando: mercado.setTitulo("");
+Exception disparada com sucesso:
+java.lang.IllegalArgumentException: O título da tarefa não pode ficar vazio.
+-> O Encapsulamento interceptou a atribuição inválida com sucesso.`;
+      }
+      else if (tipo === 'heranca') {
+        container.innerHTML = 
+`<div class="console-header">[Terminal Execution - java TarefaPessoal]</div>
+Instanciando: TarefaPessoal("Comprar mercado")
+Chamando método herdado: mercado.iniciar();
+Status obtido: EM_ANDAMENTO
+-> O método iniciar() foi herdado diretamente de Tarefa sem duplicação de código.`;
+      }
+      else if (tipo === 'polimorfismo') {
+        container.innerHTML = 
+`<div class="console-header">[Terminal Execution - java PolimorfismoDemo]</div>
+Chamando t.exibirResumo() na lista genérica:
+- [Pessoal] Comprar mercado | urgência 1
+- [Trabalho] Enviar relatório | urgência 10 | cliente Empresa X
+-> O mesmo laço executa cálculos e resumos distintos para cada classe filha.`;
+      }
+      else if (tipo === 'main') {
+        const dataHoje = new Date().toISOString().slice(0, 10);
+        container.innerHTML = 
+`<div class="console-header">[Terminal - Executando Main.java]</div>
+Login com senha certa: true
+Login com senha errada: false
+
+=== 1) ABSTRAÇÃO ===
+Tarefa é abstrata: só existem tarefas pessoais ou de trabalho.
+
+=== 2) HERANÇA ===
+Status de 'Comprar mercado' depois de iniciar: EM_ANDAMENTO
+   Lembrete (${dataHoje}T14:30): Enviar o relatório hoje!
+
+=== 3) ENCAPSULAMENTO ===
+Título inválido barrado pelo setter: O título da tarefa não pode ficar vazio.
+Adiamento inválido barrado: O novo prazo precisa ser depois do prazo atual.
+Novo prazo do mercado: ${dataHoje}
+
+=== 4) POLIMORFISMO ===
+Mesma chamada (exibirResumo), resultado diferente para cada tipo:
+ - [Pessoal] Comprar mercado | prazo ${dataHoje} | prioridade BAIXA | EM_ANDAMENTO | urgência 1
+ - [Pessoal] Ir à academia | prazo ${dataHoje} | prioridade MEDIA | PENDENTE | urgência 4
+ - [Trabalho] Enviar relatório | prazo ${dataHoje} | prioridade ALTA | PENDENTE | urgência 10 | cliente Empresa X
+ - [Trabalho] Preparar reunião | prazo ${dataHoje} | prioridade MEDIA | PENDENTE | urgência 4
+
+Tarefas da mais urgente para a menos urgente:
+ - Enviar relatório (urgência 10)
+ - Ir à academia (urgência 4)
+ - Preparar reunião (urgência 4)
+ - Comprar mercado (urgência 1)
+
+=== Ciclo de vida ===
+Academia: CONCLUIDA
+Reunião: CANCELADA
+Relatório depois do prazo: ATRASADA
+Relatório concluído mesmo atrasado: CONCLUIDA
+
+Process finished with exit code 0.`;
+      }
+    }
+  </script>
+</body>
+</html>
